@@ -20,9 +20,10 @@ button:disabled{opacity:.45;cursor:not-allowed}.row{display:flex;gap:9px;align-i
 .drop{border:1.5px dashed #b8c2d3;border-radius:12px;padding:22px;text-align:center;background:#fafbff;cursor:pointer}.drop.drag{border-color:var(--accent);background:var(--accent2)}
 .drop strong{display:block;margin-bottom:4px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#f8f9fb;border-radius:10px;padding:10px}.stat b{display:block;font-size:20px}.stat span{font-size:11px;color:var(--muted)}
 .photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.photo{border:1px solid var(--line);border-radius:11px;overflow:hidden;background:white}.photo img{width:100%;height:112px;object-fit:cover;display:block;background:#eee}.photo .meta{padding:8px}.photo .name{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.photo .actions{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
-.previewWrap{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:18px;align-items:start}.sheet{background:white;border:1px solid #d0d5dd;box-shadow:0 8px 28px #1018281a;margin:auto;position:relative;width:min(100%,560px);aspect-ratio:210/297;overflow:hidden}.sheet.landscape{aspect-ratio:297/210}.print{position:absolute;background:#f1f1f1;overflow:hidden;border:1px solid #d0d0d0}.print img{width:100%;height:100%;object-fit:cover;display:block}.print .whiteborder{position:absolute;inset:0;border:5px solid white;pointer-events:none}.print .caption{position:absolute;bottom:4%;left:4%;right:4%;text-align:center;font:10px Georgia,serif;color:#222;white-space:nowrap;overflow:hidden}
+.previewWrap{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:18px;align-items:start}.sheet{background:white;border:1px solid #d0d5dd;box-shadow:0 8px 28px #1018281a;margin:auto;position:relative;width:min(100%,560px);aspect-ratio:210/297;overflow:hidden}.sheet.landscape{aspect-ratio:297/210}.print{position:absolute;background:#fff;overflow:hidden}.print img{width:100%;height:100%;object-fit:fill;display:block}.print .whiteborder{position:absolute;inset:0;border:5px solid white;pointer-events:none}.print .caption{position:absolute;bottom:4%;left:4%;right:4%;text-align:center;font:10px Georgia,serif;color:#222;white-space:nowrap;overflow:hidden}
 .sheetInfo{font-size:12px;color:var(--muted);margin-top:9px;text-align:center}.previewSide{background:#f8f9fb;border-radius:12px;padding:13px}.previewSide p{font-size:12px;color:var(--muted);margin:5px 0 12px}
 .notice{background:#fff8e8;border:1px solid #f2dfb5;border-radius:10px;padding:10px;font-size:12px;color:#795b19;margin-top:10px}
+.photo.selected{outline:2px solid var(--accent);outline-offset:1px}.photo .selectline{display:flex;gap:6px;align-items:center;font-size:11px}.editor{background:#f8f9fb;border-radius:12px;padding:14px;margin-top:14px}.editor h3{margin-bottom:4px}
 .hidden{display:none!important}.fieldgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.checkline{display:flex;gap:8px;align-items:center;font-size:12px;margin:10px 0}
 .modal{position:fixed;inset:0;background:#10182899;z-index:20;display:grid;place-items:center;padding:16px}.modalbox{background:white;border-radius:16px;max-width:720px;width:100%;padding:18px;max-height:92vh;overflow:auto}.cropStage{background:#111;display:grid;place-items:center;min-height:260px;border-radius:10px;overflow:hidden}.cropStage img{max-width:100%;max-height:380px;object-fit:contain}
 footer{max-width:1400px;margin:-30px auto 30px;padding:0 20px;color:var(--muted);font-size:11px}
@@ -41,31 +42,18 @@ footer{max-width:1400px;margin:-30px auto 30px;padding:0 20px;color:var(--muted)
   <div class="small" style="margin-top:8px">Images stay in this browser session. Original files are used for export.</div>
  </section>
  <section class="panel">
-  <h2>2. Choose print format</h2>
-  <label for="preset">Format</label><select id="preset">
-   <option value="polaroid">Polaroid · 89 × 108 mm</option>
-   <option value="bordered">White border · 4 × 6 in</option>
-   <option value="square">Square · 3.5 × 3.5 in</option>
-   <option value="4x6">Photo · 4 × 6 in</option>
-   <option value="5x7" selected>Photo · 5 × 7 in</option>
-   <option value="6x8">Photo · 6 × 8 in</option>
-   <option value="custom">Custom dimensions</option>
-  </select>
-  <div class="fieldgrid" id="customFields" style="display:none">
-   <div><label>Width (mm)</label><input id="customW" type="number" min="10" max="210" value="100"></div>
-   <div><label>Height (mm)</label><input id="customH" type="number" min="10" max="297" value="150"></div>
-  </div>
+  <h2>2. Sheet layout</h2>
+  <label for="layoutMode">Arrange print sizes</label><select id="layoutMode"><option value="separate" selected>Separate sheets by size</option><option value="mixed">Fit mixed sizes together</option></select>
   <div class="fieldgrid">
-   <div><label>Paper</label><select id="paper"><option value="portrait">A4 portrait</option><option value="landscape">A4 landscape</option><option value="auto" selected>Auto optimise</option></select></div>
-   <div><label>Photo border</label><select id="border"><option value="none">No border</option><option value="thin">Thin white</option><option value="standard" selected>Standard white</option><option value="thick">Thick white</option></select></div>
+   <div><label>Sheet orientation</label><select id="paper"><option value="portrait">A4 portrait</option><option value="landscape">A4 landscape</option><option value="auto" selected>Auto optimise</option></select></div>
+   <div><label>Print rotation</label><select id="fitRotation"><option value="auto" selected>Auto fit</option><option value="keep">Keep photo orientation</option></select></div>
   </div>
   <div class="fieldgrid">
    <div><label>Sheet margin (mm)</label><input id="margin" type="number" min="0" max="25" value="5"></div>
    <div><label>Gap between prints (mm)</label><input id="gap" type="number" min="0" max="15" value="3"></div>
   </div>
   <label class="checkline"><input type="checkbox" id="cutmarks" checked> Add subtle cutting guides</label>
-  <label class="checkline"><input type="checkbox" id="rotate" checked> Allow 90° rotation to fit more prints</label>
-  <div class="small">Polaroid prints reserve a deeper lower border. Border thickness can be adjusted for other formats.</div>
+  <div class="small">Choose print size, portrait or landscape orientation, and image rotation for each photo in the Photo settings panel.</div>
  </section>
  <section class="panel">
   <h2>3. Layout & saved settings</h2>
@@ -80,6 +68,17 @@ footer{max-width:1400px;margin:-30px auto 30px;padding:0 20px;color:var(--muted)
   <div class="row" style="justify-content:space-between"><h2>Photo library <span class="muted" id="photoCount">(0)</span></h2><button class="ghost" id="sortName">Sort by name ↕</button></div>
   <div id="empty" class="small">Your selected photographs will appear here. Use “Crop” on any photo to fine-tune its framing.</div>
   <div class="photos" id="photos"></div>
+  <div class="editor" id="editor">
+   <div class="row" style="justify-content:space-between"><h3>Photo settings</h3><span class="small" id="selectionCount">No photos selected</span></div>
+   <div class="row" style="margin:8px 0"><button class="secondary" id="selectAll">Select all</button><button class="secondary" id="selectNone">Clear selection</button></div>
+   <label>Apply settings to</label><select id="applyScope"><option value="selected">Selected photos</option><option value="all">All photos</option></select>
+   <div class="fieldgrid"><div><label>Print preset</label><select id="editPreset"><option value="polaroid">Polaroid · 89 × 108 mm</option><option value="bordered">White border · 4 × 6 in</option><option value="square">Square · 3.5 × 3.5 in</option><option value="4x6">Photo · 4 × 6 in</option><option value="6x4">Photo · 6 × 4 in</option><option value="3x4">Photo · 3 × 4 in</option><option value="4x3">Photo · 4 × 3 in</option><option value="4x5">Photo · 4 × 5 in</option><option value="5x4">Photo · 5 × 4 in</option><option value="5x7">Photo · 5 × 7 in</option><option value="7x5">Photo · 7 × 5 in</option><option value="6x8">Photo · 6 × 8 in</option><option value="8x6">Photo · 8 × 6 in</option><option value="custom">Custom dimensions</option></select></div><div><label>Border</label><select id="editBorder"><option value="none">None</option><option value="thin">Thin white</option><option value="standard">Standard white</option><option value="thick">Thick white</option></select></div></div>
+   <div class="fieldgrid" id="editCustom" style="display:none"><div><label>Width (mm)</label><input id="editW" type="number" min="10" max="210" value="100"></div><div><label>Height (mm)</label><input id="editH" type="number" min="10" max="297" value="150"></div></div>
+   <div class="fieldgrid"><div><label>Print orientation</label><select id="editOrientation"><option value="preset">Use preset orientation</option><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></div><div><label>Rotate image in frame</label><select id="editRotation"><option value="0">0°</option><option value="90">90° clockwise</option><option value="180">180°</option><option value="270">90° counter-clockwise</option></select></div></div>
+   <label>Copies</label><input id="editCopies" type="number" min="1" max="100" value="1">
+   <div class="row" style="margin-top:10px"><button id="applySettings">Apply settings</button><button class="secondary" id="editCrop">Crop selected</button></div>
+   <div class="small" style="margin-top:7px">Choose one or more cards above, then apply settings to the selection or the whole library.</div>
+  </div>
  </section>
  <section class="panel">
   <div class="row" style="justify-content:space-between;align-items:center"><h2>4. A4 sheet preview</h2><button class="secondary" id="recalc">Recalculate</button></div>
@@ -101,65 +100,55 @@ footer{max-width:1400px;margin:-30px auto 30px;padding:0 20px;color:var(--muted)
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
-const presets={polaroid:{w:89,h:108,photoW:79,photoH:79,bottom:19},bordered:{w:101.6,h:152.4},square:{w:88.9,h:88.9},'4x6':{w:101.6,h:152.4},'5x7':{w:127,h:177.8},'6x8':{w:152.4,h:203.2}};
-let photos=[],pages=[],cropIndex=-1,sortAsc=true,settings={};
+const presets={polaroid:{w:89,h:108,photoW:79,photoH:79,bottom:19},bordered:{w:101.6,h:152.4},square:{w:88.9,h:88.9},'3x4':{w:76.2,h:101.6},'4x3':{w:101.6,h:76.2},'4x5':{w:101.6,h:127},'5x4':{w:127,h:101.6},'4x6':{w:101.6,h:152.4},'6x4':{w:152.4,h:101.6},'5x7':{w:127,h:177.8},'7x5':{w:177.8,h:127},'6x8':{w:152.4,h:203.2},'8x6':{w:203.2,h:152.4}};
+let photos=[],pages=[],cropIndex=-1,sortAsc=true,settings={},selected=new Set();
 const mmToPt=mm=>mm*72/25.4;
-function getSettings(){
- let p=$('preset').value,base=p==='custom'?{w:+$('customW').value||100,h:+$('customH').value||150}:presets[p];
- return {...base,preset:p,paper:$('paper').value,border:$('border').value,margin:Math.max(0,+$('margin').value||0),gap:Math.max(0,+$('gap').value||0),cutmarks:$('cutmarks').checked,rotate:$('rotate').checked};
-}
+function getSettings(){return {paper:$('paper').value,layoutMode:$('layoutMode').value,rotationMode:$('fitRotation').value,margin:Math.max(0,+$('margin').value||0),gap:Math.max(0,+$('gap').value||0),cutmarks:$('cutmarks').checked}}
 function frameSize(s,rot=false){return rot?{w:s.h,h:s.w}:{w:s.w,h:s.h}}
-function compute(){
- const s=getSettings(),n=photos.length;if(!n){pages=[];render();return}
- let candidates=[];
- for(const landscape of (s.paper==='auto'?[false,true]:[s.paper==='landscape'])){
-  const pw=landscape?297:210,ph=landscape?210:297;
-  for(const rot of (s.rotate?[false,true]:[false])){
-   const f=frameSize(s,rot),usableW=pw-2*s.margin,usableH=ph-2*s.margin;
-   const cols=Math.max(0,Math.floor((usableW+s.gap)/(f.w+s.gap))),rows=Math.max(0,Math.floor((usableH+s.gap)/(f.h+s.gap))),count=cols*rows;
-   if(count)candidates.push({landscape,rot,cols,rows,count,pw,ph,fw:f.w,fh:f.h,perSheet:count,area:count*f.w*f.h});
-  }
- }
- candidates.sort((a,b)=>b.count-a.count||b.area-a.area);
- if(!candidates.length){pages=[];render();$('summary').textContent='The selected print size does not fit on A4 with the current margins. Choose smaller dimensions or reduce margins.';return}
- let best=candidates[0],total=Math.ceil(n/best.count);
- pages=Array.from({length:total},(_,i)=>({ ...best,items:photos.slice(i*best.count,(i+1)*best.count)}));
- render();
-}
+function photoSize(p,rotateLayout=false){let z=p.preset==='custom'?{w:p.w,h:p.h}:{...presets[p.preset]||presets['5x7']};if(p.preset==='polaroid')z={w:89,h:108};if(p.orientation==='portrait'&&z.w>z.h)[z.w,z.h]=[z.h,z.w];if(p.orientation==='landscape'&&z.h>z.w)[z.w,z.h]=[z.h,z.w];if(rotateLayout)[z.w,z.h]=[z.h,z.w];return z}
+function sizeKey(p){let z=photoSize(p);return `${Math.min(z.w,z.h)}x${Math.max(z.w,z.h)} mm`}
+function orientationLabel(p){let z=photoSize(p);return z.w===z.h?'Square':z.w>z.h?'Landscape':'Portrait'}
+function buildSeparatePages(items,key,s){let candidates=[];for(const landscape of (s.paper==='auto'?[false,true]:[s.paper==='landscape']))for(const rotateLayout of (s.rotationMode==='auto'?[false,true]:[false])){let dims=items.map(photo=>photoSize(photo,rotateLayout)),slotW=Math.max(...dims.map(z=>z.w)),slotH=Math.max(...dims.map(z=>z.h)),pw=landscape?297:210,ph=landscape?210:297,cols=Math.floor((pw-2*s.margin+s.gap)/(slotW+s.gap)),rows=Math.floor((ph-2*s.margin+s.gap)/(slotH+s.gap));if(cols&&rows)candidates.push({landscape,rotateLayout,cols,rows,count:cols*rows,pw,ph,slotW,slotH,key})}candidates.sort((a,b)=>b.count-a.count);if(!candidates.length)return;let best=candidates[0];for(let i=0;i<items.length;i+=best.count){let chunk=items.slice(i,i+best.count),placements=chunk.map((photo,j)=>{let z=photoSize(photo,best.rotateLayout),cx=j%best.cols,cy=Math.floor(j/best.cols);return {photo,x:s.margin+cx*(best.slotW+s.gap)+(best.slotW-z.w)/2,y:s.margin+cy*(best.slotH+s.gap)+(best.slotH-z.h)/2,w:z.w,h:z.h}});pages.push({...best,items:chunk,placements,margin:s.margin,gap:s.gap,cutmarks:s.cutmarks})}}
+function packMixed(items,pw,ph,landscape,s){let innerW=pw-2*s.margin,innerH=ph-2*s.margin,remaining=items.slice().sort((a,b)=>{let x=photoSize(a),y=photoSize(b);return y.w*y.h-x.w*x.h}),out=[];while(remaining.length){let free=[{x:0,y:0,w:innerW,h:innerH}],placements=[];while(true){let chosen=-1,chosenFit=null;for(let i=0;i<remaining.length;i++){let photo=remaining[i],base=photoSize(photo),orientations=s.rotationMode==='auto'?[base,{w:base.h,h:base.w}]:[base],bestFit=null;for(const z of orientations)for(const r of free){let ow=z.w+(r.x+z.w+s.gap<=innerW?s.gap:0),oh=z.h+(r.y+z.h+s.gap<=innerH?s.gap:0);if(ow>r.w||oh>r.h)continue;let dw=r.w-ow,dh=r.h-oh,fit={x:r.x,y:r.y,w:z.w,h:z.h,ow,oh,short:Math.min(dw,dh),long:Math.max(dw,dh)};if(!bestFit||fit.short<bestFit.short||(fit.short===bestFit.short&&fit.long<bestFit.long))bestFit=fit}if(bestFit){chosen=i;chosenFit=bestFit;break}}if(chosen<0)break;let photo=remaining.splice(chosen,1)[0],f=chosenFit,used={x:f.x,y:f.y,w:f.ow,h:f.oh};placements.push({photo,x:s.margin+f.x,y:s.margin+f.y,w:f.w,h:f.h});let next=[];for(const r of free){if(used.x>=r.x+r.w||used.x+used.w<=r.x||used.y>=r.y+r.h||used.y+used.h<=r.y){next.push(r);continue}if(used.x>r.x)next.push({x:r.x,y:r.y,w:used.x-r.x,h:r.h});if(used.x+used.w<r.x+r.w)next.push({x:used.x+used.w,y:r.y,w:r.x+r.w-(used.x+used.w),h:r.h});if(used.y>r.y)next.push({x:r.x,y:r.y,w:r.w,h:used.y-r.y});if(used.y+used.h<r.y+r.h)next.push({x:r.x,y:used.y+used.h,w:r.w,h:r.y+r.h-(used.y+used.h)})}free=next.filter((r,i)=>r.w>0&&r.h>0&&!next.some((q,j)=>i!==j&&r.x>=q.x&&r.y>=q.y&&r.x+r.w<=q.x+q.w&&r.y+r.h<=q.y+q.h))}if(!placements.length)return null;out.push({landscape,pw,ph,key:'Mixed print sizes',items:placements.map(x=>x.photo),placements,margin:s.margin,gap:s.gap,cutmarks:s.cutmarks,count:placements.length})}return out}
+function compute(){pages=[];const s=getSettings(),groups=new Map();photos.forEach(p=>{let k=sizeKey(p);if(!groups.has(k))groups.set(k,[]);for(let j=0;j<p.copies;j++)groups.get(k).push(p)});if(s.layoutMode==='mixed'){let all=[...groups.values()].flat(),candidates=[];for(const landscape of (s.paper==='auto'?[false,true]:[s.paper==='landscape'])){let pw=landscape?297:210,ph=landscape?210:297,result=packMixed(all,pw,ph,landscape,s);if(result)candidates.push(result)}candidates.sort((a,b)=>a.length-b.length||b.reduce((n,p)=>n+p.count,0)-a.reduce((n,p)=>n+p.count,0));if(candidates.length)pages=candidates[0]}else for(const [key,items] of groups)buildSeparatePages(items,key,s);render()}
 function cropRect(photo,aspect){
- const iw=photo.img.naturalWidth,ih=photo.img.naturalHeight;let sw=iw,sh=ih;
+ const iw=photo.img.naturalWidth||photo.img.width,ih=photo.img.naturalHeight||photo.img.height;let sw=iw,sh=ih;
  if(iw/ih>aspect)sw=ih*aspect;else sh=iw/aspect;
  const z=photo.crop.zoom||1;sw/=z;sh/=z;
  const cx=(photo.crop.x??50)/100,cy=(photo.crop.y??50)/100;
  const sx=Math.max(0,Math.min(iw-sw,cx*(iw-sw))),sy=Math.max(0,Math.min(ih-sh,cy*(ih-sh)));
  return {sx,sy,sw,sh};
 }
-function makeCanvas(photo,wpx,hpx,kind){
+function makeCanvas(photo,wpx,hpx){
  const c=document.createElement('canvas');c.width=wpx;c.height=hpx;const ctx=c.getContext('2d');
+ let source=photo.img;if(photo.rotation){const rotated=document.createElement('canvas');rotated.width=photo.rotation%180?photo.img.naturalHeight:photo.img.naturalWidth;rotated.height=photo.rotation%180?photo.img.naturalWidth:photo.img.naturalHeight;const rctx=rotated.getContext('2d');rctx.translate(rotated.width/2,rotated.height/2);rctx.rotate(photo.rotation*Math.PI/180);rctx.drawImage(photo.img,-photo.img.naturalWidth/2,-photo.img.naturalHeight/2);source=rotated}
+ const renderPhoto={...photo,img:source};
  ctx.fillStyle='#fff';ctx.fillRect(0,0,wpx,hpx);
- const s=getSettings();let pad=0;
- if(s.preset==='polaroid'){pad=Math.round(wpx*10/89);const bottom=Math.round(hpx*19/108);const aspect=(wpx-2*pad)/(hpx-bottom-pad);const r=cropRect(photo,aspect);ctx.drawImage(photo.img,r.sx,r.sy,r.sw,r.sh,pad,pad,wpx-2*pad,hpx-bottom-pad);}
+ const s={preset:photo.preset,border:photo.border};let pad=0;
+ if(s.preset==='polaroid'){pad=Math.round(wpx*10/89);const bottom=Math.round(hpx*19/108);const aspect=(wpx-2*pad)/(hpx-bottom-pad);const r=cropRect(renderPhoto,aspect);ctx.drawImage(source,r.sx,r.sy,r.sw,r.sh,pad,pad,wpx-2*pad,hpx-bottom-pad);}
  else{
   const border=s.border==='none'?0:s.border==='thin'?2:s.border==='standard'?5:9;
-  pad=Math.round(wpx*border/100);const aspect=(wpx-2*pad)/(hpx-2*pad);const r=cropRect(photo,aspect);ctx.drawImage(photo.img,r.sx,r.sy,r.sw,r.sh,pad,pad,wpx-2*pad,hpx-2*pad);
+  pad=Math.round(wpx*border/100);const aspect=(wpx-2*pad)/(hpx-2*pad);const r=cropRect(renderPhoto,aspect);ctx.drawImage(source,r.sx,r.sy,r.sw,r.sh,pad,pad,wpx-2*pad,hpx-2*pad);
  }
  return c;
 }
+function printCanvas(photo,w,h){let wpx=Math.max(600,Math.round(w/25.4*300)),hpx=Math.max(600,Math.round(h/25.4*300));if(photo.preset==='polaroid'&&w>h){const portrait=makeCanvas(photo,hpx,wpx),landscape=document.createElement('canvas');landscape.width=wpx;landscape.height=hpx;const ctx=landscape.getContext('2d');ctx.translate(wpx/2,hpx/2);ctx.rotate(Math.PI/2);ctx.drawImage(portrait,-hpx/2,-wpx/2);return landscape}return makeCanvas(photo,wpx,hpx)}
 function renderPhotos(){
  $('photos').innerHTML='';$('empty').classList.toggle('hidden',photos.length>0);$('photoCount').textContent=`(${photos.length})`;
  photos.forEach((p,i)=>{
-  const card=document.createElement('div');card.className='photo';
+  const card=document.createElement('div');card.className='photo'+(selected.has(p.id)?' selected':'');
   const im=document.createElement('img');im.src=p.url;im.alt=p.name;
   const meta=document.createElement('div');meta.className='meta';
   const name=document.createElement('div');name.className='name';name.textContent=p.name;
+  const select=document.createElement('label');select.className='selectline';const cb=document.createElement('input');cb.type='checkbox';cb.checked=selected.has(p.id);cb.onchange=()=>{cb.checked?selected.add(p.id):selected.delete(p.id);renderPhotos();updateSelection()};select.append(cb,document.createTextNode('Select'));
   const actions=document.createElement('div');actions.className='actions';
   const crop=document.createElement('button');crop.className='ghost';crop.textContent='Crop';crop.onclick=()=>openCrop(i);
-  const del=document.createElement('button');del.className='ghost';del.textContent='Remove';del.onclick=()=>{URL.revokeObjectURL(p.url);photos.splice(i,1);compute()};
-  actions.append(crop,del);meta.append(name,actions);card.append(im,meta);$('photos').append(card);
+  const del=document.createElement('button');del.className='ghost';del.textContent='Remove';del.onclick=()=>{URL.revokeObjectURL(p.url);selected.delete(p.id);photos.splice(i,1);updateSelection();compute()};
+  actions.append(crop,del);meta.append(name,select,document.createTextNode(`${sizeKey(p)} · ${orientationLabel(p)} · ${p.copies} copies`),actions);card.append(im,meta);$('photos').append(card);
  });
 }
 function render(){
- renderPhotos();$('totalPrints').textContent=photos.length;
+ renderPhotos();$('totalPrints').textContent=photos.reduce((n,p)=>n+(p.copies||1),0);
  const total=pages.length,per=pages[0]?.count||0;$('sheets').textContent=total;$('perSheet').textContent=per;
  $('download').disabled=!photos.length||!pages.length;
  $('pageSelect').innerHTML='';
@@ -167,43 +156,41 @@ function render(){
  if(!pages.length){$('sheet').className='sheet';$('sheet').innerHTML='<div style="position:absolute;inset:0;display:grid;place-items:center;color:#98a2b3;font-size:12px;padding:20px;text-align:center">Add photos or adjust the print dimensions to preview your A4 layout</div>';$('summary').textContent=photos.length?'Selected dimensions do not fit on A4.':'No photographs selected yet.';$('sheetInfo').textContent='A4 · Print at 100% / Actual size';return}
  showPage(0);
  const s=getSettings(),p=pages[0];
- $('summary').innerHTML=`<b>${photos.length}</b> photos · <b>${pages.length}</b> A4 sheet(s)<br>${p.count} prints per full sheet<br>Print size: ${s.w.toFixed(1)} × ${s.h.toFixed(1)} mm${p.rot?' (rotated to fit)':''}<br>Page: A4 ${p.landscape?'landscape':'portrait'}<br>Estimated resolution depends on each original photo.`;
+ $('summary').innerHTML=`<b>${photos.length}</b> photos · <b>${pages.length}</b> A4 sheet(s)<br>${new Set(photos.map(sizeKey)).size} print-size group(s)<br>${getSettings().layoutMode==='mixed'?'Different sizes can share a sheet.':'Each sheet contains one size only.'}`;
 }
 function showPage(idx){
  if(!pages.length)return;idx=Math.max(0,Math.min(pages.length-1,idx));$('pageSelect').value=idx;
  const p=pages[idx],s=getSettings(),el=$('sheet');el.className='sheet'+(p.landscape?' landscape':'');el.innerHTML='';
- const scale=1000/p.pw,cellW=p.fw*scale,cellH=p.fh*scale,gap=s.gap*scale,margin=s.margin*scale;
- p.items.forEach((photo,i)=>{
-  const col=i%p.cols,row=Math.floor(i/p.cols),x=margin+col*(cellW+gap),y=margin+row*(cellH+gap);
-  const frame=document.createElement('div');frame.className='print';frame.style.left=(x/p.pw*100)+'%';frame.style.top=(y/p.ph*100)+'%';frame.style.width=(cellW/p.pw*100)+'%';frame.style.height=(cellH/p.ph*100)+'%';
-  const img=document.createElement('img');img.src=photo.url;img.style.objectFit='cover';img.style.objectPosition=`${photo.crop.x??50}% ${photo.crop.y??50}%`;img.style.transform=`scale(${photo.crop.zoom||1})`;
-  if(s.preset==='polaroid'){img.style.width='88%';img.style.height='73%';img.style.margin='5% 6%';img.style.objectFit='cover';}
-  else if(s.border!=='none'){const b=s.border==='thin'?2:s.border==='standard'?5:9;img.style.width=(100-2*b/100*100)+'%';img.style.height=(100-2*b/100*100)+'%';img.style.margin=b+'%';}
+ p.placements.forEach(({photo,x,y,w,h})=>{
+  const frame=document.createElement('div');frame.className='print';frame.style.left=(x/p.pw*100)+'%';frame.style.top=(y/p.ph*100)+'%';frame.style.width=(w/p.pw*100)+'%';frame.style.height=(h/p.ph*100)+'%';
+  const img=document.createElement('img');img.src=printCanvas(photo,w,h).toDataURL('image/jpeg',.96);
   frame.append(img);
   if(s.cutmarks){frame.style.outline='0.5px dashed #aaa';frame.style.outlineOffset='-1px'}
   el.append(frame);
  });
- $('sheetInfo').textContent=`A4 ${p.landscape?'landscape':'portrait'} · ${p.pw} × ${p.ph} mm · ${p.items.length} prints on this sheet · Print at 100%`;
+ $('sheetInfo').textContent=`A4 ${p.landscape?'landscape':'portrait'} · ${p.key} · ${p.items.length} prints on this sheet · Print at 100%`;
 }
 function openCrop(i){cropIndex=i;const p=photos[i];$('cropImg').src=p.url;$('zoom').value=p.crop.zoom||1;$('panX').value=p.crop.x??50;$('panY').value=p.crop.y??50;$('zoomVal').textContent=(p.crop.zoom||1).toFixed(2)+'×';$('cropModal').classList.remove('hidden');updateCropPreview()}
+function updateSelection(){$('selectionCount').textContent=selected.size?`${selected.size} photo(s) selected`:'No photos selected'}
+function applyIndividualSettings(){let targets=$('applyScope').value==='all'?photos:photos.filter(p=>selected.has(p.id));if(!targets.length){alert('Select one or more photos first.');return}let preset=$('editPreset').value;for(const p of targets){p.preset=preset;p.border=$('editBorder').value;p.orientation=$('editOrientation').value==='preset'?'preset':$('editOrientation').value;p.copies=Math.max(1,+$('editCopies').value||1);p.rotation=+$('editRotation').value;if(preset==='custom'){p.w=Math.max(10,+$('editW').value||100);p.h=Math.max(10,+$('editH').value||150)}}compute()}
+$('selectAll').onclick=()=>{photos.forEach(p=>selected.add(p.id));renderPhotos();updateSelection()};$('selectNone').onclick=()=>{selected.clear();renderPhotos();updateSelection()};$('applySettings').onclick=applyIndividualSettings;$('editPreset').onchange=()=>{$('editCustom').style.display=$('editPreset').value==='custom'?'grid':'none'};$('editCrop').onclick=()=>{let p=photos.find(x=>selected.has(x.id));if(p)openCrop(photos.indexOf(p));else alert('Select a photo to crop.')};
 function updateCropPreview(){if(cropIndex<0)return;const p=photos[cropIndex];$('cropImg').style.transform=`scale(${$('zoom').value}) translate(${(50-+$('panX').value)/2}%,${(50-+$('panY').value)/2}%)`;$('zoomVal').textContent=(+$('zoom').value).toFixed(2)+'×'}
 ['zoom','panX','panY'].forEach(id=>$(id).addEventListener('input',updateCropPreview));
 $('closeCrop').onclick=()=>$('cropModal').classList.add('hidden');
 $('applyCrop').onclick=()=>{if(cropIndex>=0)photos[cropIndex].crop={zoom:+$('zoom').value,x:+$('panX').value,y:+$('panY').value};$('cropModal').classList.add('hidden');compute()};
 $('resetCrop').onclick=()=>{$('zoom').value=1;$('panX').value=50;$('panY').value=50;updateCropPreview()};
-function addFiles(list){[...list].filter(f=>f.type.startsWith('image/')).forEach(file=>{const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{photos.push({name:file.name,file,url,img,crop:{zoom:1,x:50,y:50}});compute()};img.src=url})}
+function addFiles(list){[...list].filter(f=>f.type.startsWith('image/')).forEach(file=>{const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{photos.push({id:crypto.randomUUID(),name:file.name,file,url,img,crop:{zoom:1,x:50,y:50},preset:'5x7',border:'standard',orientation:'preset',copies:1,rotation:0,w:100,h:150});compute()};img.src=url})}
 $('browse').onclick=()=>$('files').click();$('drop').onclick=e=>{if(e.target.id!=='files')$('files').click()};$('files').onchange=e=>addFiles(e.target.files);
 $('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('drag')};$('drop').ondragleave=()=>$('drop').classList.remove('drag');$('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('drag');addFiles(e.dataTransfer.files)};
-$('clear').onclick=()=>{photos.forEach(p=>URL.revokeObjectURL(p.url));photos=[];compute()};
+$('clear').onclick=()=>{photos.forEach(p=>URL.revokeObjectURL(p.url));photos=[];selected.clear();updateSelection();compute()};
 $('sortName').onclick=()=>{photos.sort((a,b)=>sortAsc?a.name.localeCompare(b.name):b.name.localeCompare(a.name));sortAsc=!sortAsc;compute()};
-['preset','paper','border','margin','gap','cutmarks','rotate','customW','customH'].forEach(id=>$(id).addEventListener('change',()=>{ $('customFields').style.display=$('preset').value==='custom'?'grid':'none';compute()}));
+['layoutMode','paper','fitRotation','margin','gap','cutmarks'].forEach(id=>$(id).addEventListener('change',compute));
 $('recalc').onclick=compute;$('pageSelect').onchange=e=>showPage(+e.target.value);
-function layoutData(){const s=getSettings();return {version:1,name:$('layoutName').value,settings:s,photos:photos.map(p=>({name:p.name,crop:p.crop}))}}
+function layoutData(){const s=getSettings();return {version:3,name:$('layoutName').value,settings:s,photos:photos.map(p=>({name:p.name,crop:p.crop,preset:p.preset,border:p.border,orientation:p.orientation,copies:p.copies,rotation:p.rotation,w:p.w,h:p.h}))}}
 function applyData(d){if(!d||!d.settings)throw Error('Invalid layout file');const s=d.settings;
- $('preset').value=s.preset||'5x7';$('paper').value=s.paper||'auto';$('border').value=s.border||'standard';$('margin').value=s.margin??5;$('gap').value=s.gap??3;$('cutmarks').checked=s.cutmarks!==false;$('rotate').checked=s.rotate!==false;
- if(s.w)$('customW').value=s.w;if(s.h)$('customH').value=s.h;$('customFields').style.display=$('preset').value==='custom'?'grid':'none';
+ $('paper').value=s.paper||'auto';$('layoutMode').value=s.layoutMode||'separate';$('fitRotation').value=s.rotationMode||(s.rotate===false?'keep':'auto');$('margin').value=s.margin??5;$('gap').value=s.gap??3;$('cutmarks').checked=s.cutmarks!==false;
  $('layoutName').value=d.name||'Imported layout';
- if(d.photos)photos.forEach(p=>{const match=d.photos.find(x=>x.name===p.name);if(match)p.crop=match.crop||p.crop});
+ if(d.photos)photos.forEach(p=>{const match=d.photos.find(x=>x.name===p.name);if(match){p.crop=match.crop||p.crop;['preset','border','orientation','copies','rotation','w','h'].forEach(k=>{if(match[k]!==undefined)p[k]=match[k]})}});
  compute();
 }
 $('saveLayout').onclick=()=>{const data=layoutData(),arr=JSON.parse(localStorage.getItem('photoPrintLayouts')||'[]');arr.push(data);localStorage.setItem('photoPrintLayouts',JSON.stringify(arr));$('savedStatus').textContent=`Saved “${data.name}”. ${arr.length} layout(s) stored in this browser.`};
@@ -219,19 +206,18 @@ $('download').onclick=async()=>{
   for(let pi=0;pi<pages.length;pi++){
    const p=pages[pi],s=getSettings();if(pi)doc.addPage('a4',p.landscape?'landscape':'portrait');
    const pageW=p.pw,pageH=p.ph;
-   p.items.forEach((photo,i)=>{
-    const col=i%p.cols,row=Math.floor(i/p.cols),x=s.margin+col*(p.fw+s.gap),y=s.margin+row*(p.fh+s.gap);
-    const canvas=makeCanvas(photo,Math.max(600,Math.round(p.fw/25.4*300)),Math.max(600,Math.round(p.fh/25.4*300)));
+  p.placements.forEach(({photo,x,y,w,h})=>{
+    const canvas=printCanvas(photo,w,h);
     const data=canvas.toDataURL('image/jpeg',.96);
-    doc.addImage(data,'JPEG',x,y,p.fw,p.fh,undefined,'FAST');
-    if(s.cutmarks){doc.setDrawColor(170);doc.setLineWidth(.15);doc.setLineDash([1,1],0);doc.rect(x,y,p.fw,p.fh);doc.setLineDash([],0)}
+    doc.addImage(data,'JPEG',x,y,w,h,undefined,'FAST');
+    if(p.cutmarks){doc.setDrawColor(170);doc.setLineWidth(.15);doc.setLineDash([1,1],0);doc.rect(x,y,w,h);doc.setLineDash([],0)}
    });
   }
   doc.save('photo-prints-A4.pdf');
  }catch(err){console.error(err);alert('PDF export failed: '+err.message)}
  finally{btn.disabled=false;btn.textContent='Download print-ready PDF'}
 };
-$('customFields').style.display='none';compute();
+compute();
 })();
 </script>
 </body></html>
