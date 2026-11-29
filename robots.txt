@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shekharsonthalia.github.io/photo-print-studio/sitemap.xml
